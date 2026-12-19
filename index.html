@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1530">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>RRR Litigators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101C34;--navy2:#22365E;--gold:#C9A227;--gold-l:#FBF5E0;--bg:#F3F5F9;--card:#fff;--text:#18202F;--muted:#6B7385;--line:#E4E8F0;--ok:#1E8E5A;--ok-l:#E7F6EE;--bad:#C62828;--bad-l:#FDECEC;--warn:#A86400;--warn-l:#FFF3DC;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans Devanagari',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;padding-bottom:110px;min-height:100vh}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--navy);font-weight:700}
+button,input,select,textarea{font:inherit}
+.top{background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;padding:22px 18px 22px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px rgba(16,28,52,.25)}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 16px 4px;min-height:58px}
+.bar h2{flex:1;font-size:20px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.light h2{color:#fff}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:64px;flex-shrink:0}
+.logo svg{width:100%;height:100%}
+.firm{font-family:'Playfair Display',Georgia,serif;font-size:21px;letter-spacing:1px}
+.tag{color:var(--gold);font-size:13px;margin-top:2px}
+.hdate{margin:16px 0 10px;font-size:13px;color:#C9D2E6}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:rgba(255,255,255,.12);border-radius:14px;padding:12px}
+.stat .v{font-size:18px;font-weight:700}
+.stat .l{font-size:12px;color:#C9D2E6;margin-top:2px}
+.page{padding:6px 16px 0}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px;font-weight:600;color:var(--navy);font-size:15px}
+.sec small{color:var(--muted);font-weight:500;font-size:12px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,28,52,.06),0 6px 18px rgba(16,28,52,.05)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.ttl{font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--gold-l);color:#7A5C00;font-weight:600;margin:4px 4px 0 0}
+.chip.navy{background:#E8ECF6;color:var(--navy2)}
+.amt{font-weight:700;text-align:right;white-space:nowrap}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.avatar{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,28,52,.05);cursor:pointer}
+.item:active{transform:scale(.99)}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border:0}
+.kv span:first-child{color:var(--muted)}
+.kv span:last-child{text-align:right;max-width:62%;word-break:break-word}
+.net{text-align:center;padding:14px 0 6px}
+.net .v{font-size:28px;font-weight:700}
+.net .l{color:var(--muted);font-size:13px}
+.t{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.t-received{background:var(--ok-l);color:var(--ok)}
+.t-advocate{background:var(--warn-l);color:var(--warn)}
+.t-expense{background:var(--bad-l);color:var(--bad)}
+.del{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px;border-radius:8px}
+.del:active{background:var(--bg)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.danger{background:var(--bad)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn.block{width:100%}
+.btn:active{opacity:.8}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14px}
+.empty b{display:block;font-size:34px;opacity:.35;margin-bottom:6px}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.f input,.f select,.f textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);outline:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+.f textarea{resize:vertical;min-height:70px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.search{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:4px 0 12px;outline:none}
+.search:focus{border-color:var(--gold)}
+.tabbar{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border-radius:20px;display:flex;box-shadow:0 10px 30px rgba(16,28,52,.18);z-index:40;padding:6px}
+.tb{flex:1;border:0;background:none;padding:8px 0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px;cursor:pointer}
+.tb .ic{font-size:19px;line-height:1}
+.tb.on{color:var(--navy);font-weight:700;background:var(--gold-l)}
+.fab{position:fixed;right:18px;bottom:96px;width:58px;height:58px;border-radius:18px;background:var(--gold);color:var(--navy);font-size:30px;border:0;box-shadow:0 10px 24px rgba(201,162,39,.45);cursor:pointer;z-index:39;display:flex;align-items:center;justify-content:center;line-height:1}
+.scrim{position:fixed;inset:0;background:rgba(10,16,30,.5);z-index:50}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:90vh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;z-index:51;padding:10px 18px 22px;animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:42px;height:4px;background:var(--line);border-radius:4px;margin:0 auto 12px}
+.sh-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sh-head h3{font-size:19px}
+.sh-foot{display:flex;gap:10px;margin-top:10px}
+.sh-foot .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:90;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.lock{position:fixed;inset:0;background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:99;padding:24px}
+.lock input{width:200px;text-align:center;font-size:24px;letter-spacing:8px;padding:12px;border-radius:14px;border:0;outline:none}
+.chat{display:flex;flex-direction:column;gap:8px;padding:6px 0 130px}
+.msg{padding:10px 14px;border-radius:16px;max-width:85%;font-size:14px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 2px rgba(16,28,52,.06)}
+.msg.u{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.b{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.chatbar{position:fixed;left:12px;right:12px;bottom:92px;display:flex;gap:8px;background:#fff;padding:8px;border-radius:18px;box-shadow:0 10px 30px rgba(16,28,52,.15);z-index:38}
+.chatbar input{flex:1;border:0;outline:none;padding:10px 12px;font-size:15px;background:transparent}
+.chart{display:flex;gap:8px;align-items:flex-end;height:160px;padding-top:6px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%}
+.bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;min-height:0}
+.bar{width:42%;border-radius:6px 6px 0 0;min-height:2px}
+.bg-ok{background:var(--ok)}
+.bg-bad{background:var(--bad)}
+.ml{font-size:12px;color:var(--muted);margin-top:6px}
+.mv{font-size:10px;color:var(--muted);white-space:nowrap}
+.qchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.qc{flex-shrink:0;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:7px 12px;font-size:13px;cursor:pointer}
+.qc:active{background:var(--gold-l)}
+.seg{display:flex;background:#E9EDF5;border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:11px;font-weight:600;color:var(--muted);cursor:pointer;font-size:14px}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+/* ===== Fintech style overrides ===== */
+body{background:#F4F6FB;font-size:15px}
+.top{background:linear-gradient(135deg,#0B1530 0%,#1B2F5C 55%,#2C4F8F 100%);border-radius:0 0 34px 34px;padding:24px 20px 26px;box-shadow:0 16px 34px rgba(11,21,48,.35)}
+.firm{font-size:22px;font-weight:700}
+.hdate{font-size:13px;color:#AEBBD6;margin:18px 0 12px}
+.stats{gap:12px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px}
+.stat .v{font-size:21px;font-weight:700;letter-spacing:.2px}
+.stat .l{font-size:12px;color:#AEBBD6}
+.sec{font-size:16px;margin:24px 4px 12px}
+.sec small{font-size:12px;background:#E9EDF6;color:var(--muted);padding:3px 9px;border-radius:99px}
+.card{border-radius:22px;border:1px solid #EDF0F6;box-shadow:0 2px 10px rgba(16,28,52,.05);padding:18px}
+.item{border-radius:20px;border:1px solid #EDF0F6;box-shadow:0 2px 10px rgba(16,28,52,.04);padding:16px;margin-bottom:12px}
+.avatar{border-radius:15px;font-size:15px}
+.chip{border-radius:8px;font-weight:600;font-size:12px}
+.chip.navy{background:#E9EEF9;color:#1B2F5C}
+.btn{border-radius:16px;font-weight:700;padding:13px 18px;box-shadow:0 6px 14px rgba(11,21,48,.12)}
+.btn.gold{background:linear-gradient(135deg,#E9C35A,#C9A227);color:#0B1530}
+.btn.sm{border-radius:12px;padding:8px 14px}
+.btn.ghost{box-shadow:none;border:1px solid #DDE3EE}
+.search{border-radius:18px;border:1px solid #E3E8F2;padding:14px 18px;box-shadow:0 2px 8px rgba(16,28,52,.04)}
+.seg{border-radius:18px;background:#E8ECF5}
+.seg button{border-radius:14px}
+.seg button.on{background:#0B1530;color:#fff;box-shadow:0 4px 12px rgba(11,21,48,.25)}
+.kv{padding:11px 0}
+.net .v{font-size:32px}
+.tabbar{left:16px;right:16px;bottom:16px;border-radius:26px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #EDF0F6;box-shadow:0 14px 34px rgba(11,21,48,.18);padding:7px}
+.tabbar .tb{border-radius:19px;padding:9px 0 8px;color:#8A93A8;font-size:11px}
+.tabbar .tb .ic{font-size:20px}
+.tabbar .tb.on{background:#0B1530;color:#fff;font-weight:600}
+.fab{border-radius:22px;background:linear-gradient(135deg,#E9C35A,#C9A227);bottom:104px;box-shadow:0 12px 26px rgba(201,162,39,.45)}
+.sheet{border-radius:30px 30px 0 0}
+.chatbar{border-radius:22px;bottom:100px}
+.toast{border-radius:14px}
+
+/* ===== Dark mode ===== */
+:root{color-scheme:dark;--bg:#0B1020;--card:#151D33;--text:#E9EDF5;--muted:#8A96B0;--line:#26304A;--navy:#F5F0E1;--navy2:#8DB4FF}
+body{background:var(--bg);color:var(--text)}
+h1,h2,h3{color:#F5F0E1}
+.top{background:linear-gradient(135deg,#050A18 0%,#0F1B38 55%,#1E3566 100%)}
+.bar h2{color:#F5F0E1}
+.card,.item{background:var(--card);border-color:#26304A;box-shadow:none}
+.item:active{background:#1B2540}
+.sec{color:#F5F0E1}
+.sec small{background:#1E2A46;color:var(--muted)}
+.kv{border-bottom-color:var(--line)}
+.kv span:first-child,.sub,.ttl+.sub,.net .l,.mv,.ml,.empty,.f label{color:var(--muted)}
+.ttl{color:var(--text)}
+.search,.f input,.f select,.f textarea{background:#101829;color:var(--text);border-color:#26304A}
+.search::placeholder,.f input::placeholder,.f textarea::placeholder{color:#5F6B86}
+.seg{background:#101829}
+.seg button{color:var(--muted)}
+.seg button.on{background:#C9A227;color:#0B1530}
+.btn{background:#2C4F8F;color:#fff;box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#E9C35A,#C9A227);color:#0B1530}
+.btn.ghost{background:#151D33;color:var(--text);border-color:#26304A}
+.btn.danger{background:#B3261E}
+.chip{background:#2A2414;color:#E9C35A}
+.chip.navy{background:#1E2A46;color:#C9D6F2}
+.stat{background:rgba(255,255,255,.06)}
+.tabbar{background:rgba(21,29,51,.95);border-color:#26304A;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tabbar .tb{color:#7F8BA6}
+.tabbar .tb.on{background:#C9A227;color:#0B1530}
+.sheet{background:#151D33}
+.grab{background:#2A3550}
+.scrim{background:rgba(0,0,0,.65)}
+.msg.b{background:#1B2540;color:var(--text)}
+.msg.u{background:#2C4F8F;color:#fff}
+.chatbar{background:#151D33;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.chatbar input{color:var(--text)}
+.qc{background:#151D33;color:var(--text);border-color:#26304A}
+.toast{background:#E9EDF5;color:#0B1530}
+.del{color:var(--muted)}
+.del:active{background:#1B2540}
+.ok{color:#4ADE80}.bad{color:#F87171}.warn{color:#FBBF24}
+.t-received{background:#12301F;color:#4ADE80}
+.t-advocate{background:#3A2A0C;color:#FBBF24}
+.t-expense{background:#3A1717;color:#F87171}
+.lock input{background:#151D33;color:#fff}
+.lock{background:linear-gradient(135deg,#050A18 0%,#0F1B38 60%,#1E3566 100%)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabbar" id="tabbar"></nav>
+<div id="layer"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+<input type="file" id="docFile" accept="application/pdf,image/*,text/plain,.txt,.md,.csv,.docx" hidden>
+<input type="file" id="fcFile" accept="application/pdf,image/*" hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+// ================= DATA =================
+const KEY='rrr_v2';
+const OLD_KEY='rrr_litigators_v1';
+const LOGO=`<svg viewBox="0 0 320 400" aria-hidden="true"><path d="M160 20 L270 56 L270 170 C270 245 220 296 160 320 C100 296 50 245 50 170 L50 56 Z" fill="#22365E" stroke="#C9A227" stroke-width="10"/><path d="M160 40 L252 70 L252 170 C252 236 210 278 160 298 C110 278 68 236 68 170 L68 70 Z" fill="none" stroke="#C9A227" stroke-width="3" opacity=".6"/><line x1="160" y1="92" x2="160" y2="208" stroke="#C9A227" stroke-width="8" stroke-linecap="round"/><line x1="110" y1="110" x2="210" y2="110" stroke="#C9A227" stroke-width="8" stroke-linecap="round"/><path d="M110 110 L96 146 M110 110 L124 146 M210 110 L196 146 M210 110 L224 146" stroke="#C9A227" stroke-width="5" fill="none"/><path d="M86 146 Q110 160 134 146 Z M186 146 Q210 160 234 146 Z M130 208 L190 208 L180 220 L140 220 Z" fill="#C9A227"/><text x="160" y="276" text-anchor="middle" font-family="Georgia,serif" font-size="56" font-weight="700" fill="#F5F0E1">RRR</text></svg>`;
+const PALETTE=['#1E3A8A','#0F766E','#9D174D','#A86400','#4C1D95','#166534'];
+const STATUSES=['Active','Filed','Hearing','Argument','Judgment','Closed'];
+const COURTS=['District Court Patna','Danapur Civil Court','Patna High Court','Patna City Civil Court'];
+const CATS=['Court fee','फोटोकॉपी','यात्रा','स्टाम्प / नोटरी','अन्य'];
+const DEF=()=>({
+  firm:{name:'RRR Litigators',tagline:'यतो धर्मस्ततो जयः',address:'',phone:'',email:'',hours:'सोमवार–शनिवार, 10:00–18:00'},
+  advocates:[
+    {id:'a1',name:'Ravi Raushan',phone:'',email:'',color:PALETTE[0]},
+    {id:'a2',name:'Ruchi Sharma',phone:'',email:'',color:PALETTE[1]},
+    {id:'a3',name:'Rachana Sharma',phone:'',email:'',color:PALETTE[2]}
+  ],
+  cases:[],chats:[],
+  settings:{pin:'',apiKey:'',model:'gemini-1.5-flash'}
+});
+let S=load();
+if(S.firm.tagline==='मुकदमेबाज़ अधिवक्ता'||S.firm.tagline==='')S.firm.tagline='यतो धर्मस्ततो जयः';
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const d=JSON.parse(raw);return Object.assign(DEF(),d,{firm:Object.assign(DEF().firm,d.firm||{}),settings:Object.assign(DEF().settings,d.settings||{})});}
+    const old=localStorage.getItem(OLD_KEY);
+    if(old)return migrate(JSON.parse(old));
+  }catch(e){}
+  return DEF();
+}
+function migrate(o){
+  const d=DEF();
+  d.firm.name=(o.settings&&o.settings.firmName)||d.firm.name;
+  d.settings.pin=(o.settings&&o.settings.pin)||'';
+  d.settings.apiKey=(o.settings&&o.settings.apiKey)||'';
+  d.settings.model=(o.settings&&o.settings.model)||d.settings.model;
+  d.advocates=(o.advocates||[]).map((a,i)=>({id:'a'+a.id,name:a.name,phone:a.phone||'',email:a.email||'',color:a.color||PALETTE[i%PALETTE.length]}));
+  const cl={};(o.clients||[]).forEach(c=>cl[c.clientId]=c);
+  d.cases=(o.cases||[]).map(c=>{
+    const k=cl[c.clientId]||{};
+    return{id:c.caseId,caseNo:c.caseNo||'',court:c.court||'',party:c.partyName||'',client:k.name||'',clientPhone:k.phone||'',
+      advocateId:c.advocateId?'a'+c.advocateId:null,status:c.status||'Active',prevDate:c.prevDate||'',nextDate:c.nextDate||'',
+      fee:0,notes:c.notes||'',
+      entries:(o.payments||[]).filter(p=>p.caseId===c.caseId).map(p=>({id:p.paymentId,type:p.type==='fee'?'received':'expense',date:p.date||'',amount:p.amount||0,category:p.type==='court_fee'?'Court fee':'अन्य',note:p.description||p.mode||''}))};
+  });
+  return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Storage bhar gaya');}}
+
+// ================= UTILS =================
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=s=>{if(!s)return '—';const[y,m,d]=s.split('-');return (+d)+' '+MON[m-1]+' '+y;};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayISO=()=>iso(new Date());
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n));};
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+const advById=id=>S.advocates.find(a=>a.id===id);
+const caseById=id=>S.cases.find(c=>c.id===id);
+const initials=n=>(n||'?').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2000);}
+function cc(c){
+  const e=c.entries||[];
+  const sum=t=>e.filter(x=>x.type===t).reduce((a,x)=>a+(Number(x.amount)||0),0);
+  const fee=Number(c.fee)||0,rec=sum('received'),adv=sum('advocate'),exp=sum('expense');
+  return{fee,rec,adv,exp,pending:fee-rec,net:rec-adv-exp};
+}
+function totals(list){
+  return list.map(cc).reduce((t,x)=>({fee:t.fee+x.fee,rec:t.rec+x.rec,adv:t.adv+x.adv,exp:t.exp+x.exp,pending:t.pending+x.pending,net:t.net+x.net}),{fee:0,rec:0,adv:0,exp:0,pending:0,net:0});
+}
+
+// ================= ROUTER =================
+let nav={v:'home',id:null};let hist=[];let q='';let unlocked=sessionStorage.getItem('rrr_ok')==='1';
+function tab(v){hist=[];nav={v,id:null};render();}
+function go(v,id){hist.push(nav);nav={v,id};render();}
+function back(){nav=hist.pop()||{v:'home',id:null};render();}
+function render(){
+  if(S.settings.pin&&!unlocked){$('#app').innerHTML='';$('#tabbar').innerHTML='';$('#layer').innerHTML=lockView();setTimeout(()=>{const i=$('#pinIn');i&&i.focus();},50);return;}
+  const views={home:vHome,cases:vCases,caseDetail:vCaseDetail,advocates:vAdvocates,advDetail:vAdvDetail,ai:vAI,settings:vSettings,firmEdit:vFirmEdit};
+  $('#app').innerHTML=(views[nav.v]||vHome)(nav.id);
+  renderTabs();
+  const ai=nav.v==='ai';
+  $('#tabbar').style.display=(nav.v==='caseDetail'||nav.v==='advDetail'||nav.v==='firmEdit')?'none':'flex';
+  if(ai)setTimeout(()=>{const c=$('#chat');c&&window.scrollTo(0,document.body.scrollHeight);},30);
+  else window.scrollTo(0,0);
+}
+function renderTabs(){
+  const T=[['home','⌂','होम'],['cases','▤','केस'],['advocates','⚖','वकील'],['ai','✦','AI'],['settings','⚙','सेटिंग']];
+  $('#tabbar').innerHTML=T.map(([v,ic,l])=>`<button class="tb ${nav.v===v||(v==='cases'&&nav.v==='caseDetail')||(v==='advocates'&&nav.v==='advDetail')?'on':''}" data-a="tab" data-v="${v}"><span class="ic">${ic}</span>${l}</button>`).join('');
+}
+function barHtml(title,showBack=true,right=''){
+  return `<div class="bar">${showBack?`<button class="del" data-a="back" style="font-size:22px">←</button>`:''}<h2>${esc(title)}</h2>${right}</div>`;
+}
+
+// ================= VIEWS =================
+function vHome(){
+  const t=todayISO(),wk=addDays(t,7);
+  const T=totals(S.cases);
+  const active=casesOnly().filter(c=>c.status!=='Closed').length;
+  const todays=S.cases.filter(c=>c.nextDate===t);
+  const week=S.cases.filter(c=>c.nextDate>t&&c.nextDate<=wk).sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+  return `
+  <header class="top">
+    <div class="brand"><div class="logo">${LOGO}</div><div><div class="firm">${esc(S.firm.name)}</div>${S.firm.tagline?`<div class="tag">${esc(S.firm.tagline)}</div>`:''}</div></div>
+    <div class="hdate">${fd(t)} · नमस्ते</div>
+    <div class="stats">
+      <div class="stat"><div class="v">${casesOnly().length}</div><div class="l">कुल केस</div></div>
+      <div class="stat"><div class="v">${active}</div><div class="l">चल रहे केस</div></div>
+      <div class="stat"><div class="v">${money(T.rec)}</div><div class="l">क्लाइंट से मिला</div></div>
+      <div class="stat"><div class="v">${money(T.pending)}</div><div class="l">बाकी फीस</div></div>
+    </div>
+  </header>
+  <div class="page">
+    <div class="sec">आज की सुनवाई <small>${todays.length} केस</small></div>
+    ${todays.length?todays.map(caseItem).join(''):'<div class="card empty"><b>☕</b>आज कोई सुनवाई नहीं</div>'}
+    <div class="sec">अगले 7 दिन <small>${week.length} केस</small></div>
+    ${week.length?week.map(caseItem).join(''):'<div class="card empty"><b>🗓</b>अगले 7 दिन में कोई सुनवाई नहीं</div>'}
+    <div class="sec">फीस कलेक्शन <small>पिछले 6 महीने</small></div>
+    ${monthChart()}
+    <div class="sec">वकील <small>${S.advocates.length} वकील</small></div>
+    ${S.advocates.map(a=>{const cs=S.cases.filter(c=>c.advocateId===a.id);const tt=totals(cs);return `
+      <div class="item" data-a="adv-open" data-id="${a.id}">
+        <div class="avatar" style="background:${a.color}">${esc(initials(a.name))}</div>
+        <div class="grow"><div class="ttl">${esc(a.name)}</div><div class="sub">${cs.length} केस · मिला ${money(tt.rec)}</div></div>
+        <span class="warn" style="font-size:18px">›</span>
+      </div>`;}).join('')||'<div class="card empty">कोई वकील नहीं जोड़ा</div>'}
+  </div>
+  <button class="fab" data-a="case-new" aria-label="नया केस">+</button>`;
+}
+function caseItem(c){
+  const adv=advById(c.advocateId);const x=cc(c);
+  return `<div class="item" data-a="case-open" data-id="${c.id}">
+    <div class="grow">
+      <div class="ttl">${esc(c.caseNo||c.party||'बिना नंबर')}</div>
+      <div class="sub">${esc(c.party)}${c.court?' · '+esc(c.court):''}</div>
+      <div>${c.caseType?`<span class="chip">${esc(c.caseType)}</span>`:''}${c.status?`<span class="chip navy">${esc(c.status)}</span>`:''}${adv?`<span class="chip">${esc(adv.name)}</span>`:''}</div>
+    </div>
+    <div class="amt" style="font-size:13px"><div class="sub" style="margin:0">${fd(c.nextDate)}</div><div class="${x.pending>0?'warn':'ok'}" style="margin-top:4px">${money(x.pending)}</div><div class="sub" style="margin:0;font-size:11px">बाकी</div></div>
+  </div>`;
+}
+function caseListHtml(term){
+  const list=S.cases.filter(c=>(c.kind==='work')===(listKind==='work')).filter(c=>{const s=(c.caseNo+' '+c.party+' '+c.client+' '+c.court+' '+(c.caseType||'')).toLowerCase();return s.includes(term.toLowerCase());});
+  if(!list.length)return `<div class="card empty"><b>▤</b>${S.cases.length?'कोई मेल नहीं खाया':'अभी कोई केस नहीं। + दबाकर जोड़ें'}</div>`;
+  return list.sort((a,b)=>(a.nextDate||'9').localeCompare(b.nextDate||'9')).map(caseItem).join('');
+}
+function vCases(){
+  return `${barHtml(listKind==='work'?'काम':'सारे केस',false)}
+  <div class="page">
+    <div class="seg"><button class="${listKind==='case'?'on':''}" data-a="kind" data-k="case">केस</button><button class="${listKind==='work'?'on':''}" data-a="kind" data-k="work">काम</button></div>
+    <input class="search" placeholder="${listKind==='work'?'काम का नाम या प्रकार खोजें':'केस नंबर, पार्टी या क्लाइंट खोजें'}" value="${esc(q)}" oninput="q=this.value;document.getElementById('qList').innerHTML=caseListHtml(q)">
+    <div id="qList">${caseListHtml(q)}</div>
+  </div>
+  <button class="fab" data-a="case-new" aria-label="नया">+</button>`;
+}
+function vCaseDetail(id){
+  const c=caseById(id);if(!c)return barHtml('नहीं मिला')+'<div class="page"><div class="card empty">केस नहीं मिला</div></div>';
+  const x=cc(c);const adv=advById(c.advocateId);
+  const ents=(c.entries||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const tl={received:['t-received','मिला'],advocate:['t-advocate','वकील को'],expense:['t-expense','खर्च']};
+  return `
+  ${barHtml(c.caseNo||c.party||'केस',true,`<button class="btn ghost sm" data-a="case-edit" data-id="${c.id}">संपादन</button>`)}
+  <div class="page">
+    <div class="card">
+      <div class="ttl" style="font-size:17px">${esc(c.party||'—')}</div>
+      <div class="sub" style="white-space:normal">${esc(c.court||'—')}</div>
+      <div style="margin-top:8px">${c.status?`<span class="chip navy">${esc(c.status)}</span>`:''}${adv?`<span class="chip">वकील: ${esc(adv.name)}</span>`:'<span class="chip">वकील नहीं चुना</span>'}</div>
+      <div class="kv" style="margin-top:8px"><span>क्लाइंट</span><span>${esc(c.client||'—')}${c.clientPhone?` · <a href="tel:${esc(c.clientPhone)}" style="color:var(--navy2)">${esc(c.clientPhone)}</a>`:''}</span></div>
+      ${c.caseType?`<div class="kv"><span>${c.kind==='work'?'काम का प्रकार':'केस का प्रकार'}</span><span>${esc(c.caseType)}</span></div>`:''}
+      <div class="kv"><span>पिछली तारीख</span><span>${fd(c.prevDate)}</span></div>
+      <div class="kv"><span>अगली तारीख</span><span>${fd(c.nextDate)}</span></div>
+      ${c.notes?`<div class="kv"><span>नोट्स</span><span>${esc(c.notes)}</span></div>`:''}
+    </div>
+
+    ${S.feeChart?`<div class="row" style="margin-bottom:10px;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="fc-open">फीस चार्ट खोलें</button><button class="btn gold sm" data-a="fc-ask" data-id="${c.id}">AI से फीस पूछें</button></div>`:''}
+    <div class="sec">हिसाब <small>अपने-आप</small></div>
+    <div class="card">
+      <div class="kv"><span>तय फीस</span><span>${money(x.fee)}</span></div>
+      <div class="kv"><span>क्लाइंट से मिला</span><span class="ok">${money(x.rec)}</span></div>
+      <div class="kv"><span>बाकी फीस</span><span class="${x.pending>0?'warn':'ok'}">${money(x.pending)}</span></div>
+      <div class="kv"><span>वकील को दिया</span><span class="warn">${money(x.adv)}</span></div>
+      <div class="kv"><span>कुल खर्च</span><span class="bad">${money(x.exp)}</span></div>
+      <div class="net"><div class="v ${x.net>=0?'ok':'bad'}">${money(x.net)}</div><div class="l">शुद्ध बचत (मिला − वकील − खर्च)</div></div>
+    </div>
+
+    <div class="sec">लेन-देन <small>${ents.length} एंट्री</small></div>
+    <div class="row" style="margin-bottom:10px;gap:8px">
+      <button class="btn sm" data-a="entry-new" data-id="${c.id}">+ पैसा / खर्च</button>
+    </div>
+    ${ents.length?ents.map(en=>`
+      <div class="item" style="cursor:default">
+        <div class="grow">
+          <div class="row" style="gap:8px"><span class="t ${tl[en.type][0]}">${tl[en.type][1]}</span><span class="sub" style="margin:0">${fd(en.date)}</span></div>
+          <div class="ttl" style="margin-top:6px;font-size:14px">${esc(en.type==='expense'?(en.category||'खर्च'):(en.note||''))}</div>
+          ${en.type==='expense'&&en.note?`<div class="sub">${esc(en.note)}</div>`:''}
+        </div>
+        <div class="amt ${en.type==='received'?'ok':en.type==='advocate'?'warn':'bad'}">${money(en.amount)}</div>
+        <button class="del" data-a="entry-del" data-id="${c.id}" data-e="${en.id}" aria-label="हटाएं">✕</button>
+      </div>`).join(''):'<div class="card empty"><b>₹</b>अभी कोई लेन-देन नहीं</div>'}
+
+    <div class="sec">दस्तावेज़ और याचिकाएं <small>${(c.docs||[]).length} फ़ाइल</small></div>
+    <div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="doc-add" data-id="${c.id}">+ फ़ाइल जोड़ें</button></div>
+    ${docListHtml(c)}
+
+    <div style="margin-top:16px"><button class="btn danger block" data-a="case-del" data-id="${c.id}">केस हटाएं</button></div>
+  </div>`;
+}
+function vAdvocates(){
+  return `${barHtml('वकील',false)}
+  <div class="page">
+    ${S.advocates.map(a=>{const cs=S.cases.filter(c=>c.advocateId===a.id);const tt=totals(cs);return `
+      <div class="item" data-a="adv-open" data-id="${a.id}">
+        <div class="avatar" style="background:${a.color}">${esc(initials(a.name))}</div>
+        <div class="grow"><div class="ttl">${esc(a.name)}</div><div class="sub">${cs.length} केस · मिला ${money(tt.rec)} · दिया ${money(tt.adv)}</div></div>
+        <span class="warn" style="font-size:18px">›</span>
+      </div>`;}).join('')||'<div class="card empty"><b>⚖</b>कोई वकील नहीं जोड़ा</div>'}
+    <div style="margin-top:12px"><button class="btn gold block" data-a="adv-new">+ नया वकील जोड़ें</button></div>
+  </div>`;
+}
+function vAdvDetail(id){
+  const a=advById(id);if(!a)return barHtml('नहीं मिला')+'<div class="page"><div class="card empty">वकील नहीं मिला</div></div>';
+  const cs=S.cases.filter(c=>c.advocateId===a.id);const tt=totals(cs);
+  return `${barHtml(a.name,true,`<button class="btn ghost sm" data-a="adv-edit" data-id="${a.id}">संपादन</button>`)}
+  <div class="page">
+    <div class="card row"><div class="avatar" style="background:${a.color};width:56px;height:56px;font-size:18px">${esc(initials(a.name))}</div>
+      <div class="grow"><div class="ttl" style="font-size:17px">${esc(a.name)}</div><div class="sub">${esc(a.phone||'फ़ोन नहीं')} · ${esc(a.email||'ईमेल नहीं')}</div></div></div>
+    <div class="card">
+      <div class="kv"><span>केस</span><span>${cs.length}</span></div>
+      <div class="kv"><span>कुल तय फीस</span><span>${money(tt.fee)}</span></div>
+      <div class="kv"><span>क्लाइंट से मिला</span><span class="ok">${money(tt.rec)}</span></div>
+      <div class="kv"><span>इस वकील को दिया</span><span class="warn">${money(tt.adv)}</span></div>
+      <div class="kv"><span>खर्च (इन केसों का)</span><span class="bad">${money(tt.exp)}</span></div>
+    </div>
+    <div class="sec">इनके केस</div>
+    ${cs.length?cs.map(caseItem).join(''):'<div class="card empty">इनको अभी कोई केस नहीं सौंपा गया</div>'}
+    <div style="margin-top:14px"><button class="btn danger block" data-a="adv-del" data-id="${a.id}">वकील हटाएं</button></div>
+  </div>`;
+}
+function vAI(){
+  const msgs=(S.chats||[]).map(m=>`<div class="msg ${m.role==='user'?'u':'b'}">${esc(m.content)}</div>`).join('');
+  return `${barHtml('AI सहायक',false,`<button class="del" data-a="ai-clear" title="साफ़ करें">🗑</button>`)}
+  <div class="page">${aiTools()}<div class="chat" id="chat">
+    ${msgs||`<div class="card empty"><b>✦</b>कानूनी सवाल, ड्राफ्ट, केस विश्लेषण पूछें.<br><small>${S.settings.apiKey?'Gemini API चालू है':'सेटिंग में Gemini API key डालें'}</small></div>`}
+  </div></div>
+  <div class="chatbar"><input id="aiIn" placeholder="अपना सवाल लिखें..." autocomplete="off"><button class="btn sm" data-a="ai-send">भेजें</button></div>`;
+}
+function vSettings(){
+  return `${barHtml('सेटिंग',false)}
+  <div class="page">
+    <div class="sec">फर्म और ऑफिस</div>
+    <div class="card">
+      <div class="kv"><span>फर्म का नाम</span><span>${esc(S.firm.name)}</span></div>
+      <div class="kv"><span>ऑफिस पता</span><span>${esc(S.firm.address||'—')}</span></div>
+      <div class="kv"><span>फ़ोन</span><span>${esc(S.firm.phone||'—')}</span></div>
+      <div class="kv"><span>ईमेल</span><span>${esc(S.firm.email||'—')}</span></div>
+      <div class="kv"><span>कार्य समय</span><span>${esc(S.firm.hours||'—')}</span></div>
+      <div style="margin-top:12px"><button class="btn block" data-a="firm-edit">फर्म की जानकारी बदलें</button></div>
+    </div>
+    <div class="sec">वकील</div>
+    <div class="card"><button class="btn ghost block" data-a="tab" data-v="advocates">वकील जोड़ें / हटाएं (${S.advocates.length})</button></div>
+    <div class="sec">फीस चार्ट</div>
+    <div class="card">
+      ${S.feeChart?`<div class="item" style="cursor:default;margin:0">
+        <div class="grow"><div class="ttl" style="font-size:14px">📄 ${esc(S.feeChart.name)}</div><div class="sub">${esc(fmtSize(S.feeChart.size))} · ${fd((S.feeChart.addedAt||'').slice(0,10))}</div></div>
+        <button class="del" data-a="fc-del" aria-label="हटाएं">✕</button></div>
+        <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="fc-open">खोलें</button><button class="btn gold sm" data-a="fc-ask">AI से पूछें</button><button class="btn ghost sm" data-a="fc-add">बदलें</button></div>`
+      :`<div class="sub" style="white-space:normal;margin-bottom:10px">अपना फीस चार्ट PDF यहाँ जोड़ें। केस के पेज से इसे खोल सकेंगे, और AI से फीस का हिसाब पूछ सकेंगे।</div>
+        <button class="btn block" data-a="fc-add">📄 फीस चार्ट PDF जोड़ें</button>`}
+    </div>
+    <div class="sec">AI (Gemini)</div>
+    <div class="card">
+      <div class="f"><label>Gemini API key</label><input type="password" id="sKey" value="${esc(S.settings.apiKey)}" placeholder="AIza..."></div>
+      <div class="f"><label>मॉडल</label><input id="sModel" value="${esc(S.settings.model)}"></div>
+      <div class="sub" style="white-space:normal;margin-bottom:10px">मुफ़्त key: aistudio.google.com/app/apikey</div>
+      <button class="btn block" data-a="ai-save">AI सेटिंग सेव करें</button>
+    </div>
+    <div class="sec">सुरक्षा</div>
+    <div class="card">
+      ${S.settings.pin?`<div class="row" style="justify-content:space-between"><span>PIN लॉक <b class="ok">चालू</b></span><button class="btn danger sm" data-a="pin-remove">हटाएं</button></div>`:`<div class="sub" style="white-space:normal;margin-bottom:10px">PIN लॉक अभी बंद है</div><button class="btn block" data-a="pin-set">PIN सेट करें</button>`}
+    </div>
+    <div class="sec">बैकअप</div>
+    <div class="card">
+      <button class="btn block" data-a="backup-export">📤 डेटा एक्सपोर्ट करें (JSON)</button>
+      <button class="btn ghost block" style="margin-top:8px" data-a="backup-import">📥 बैकअप इम्पोर्ट करें</button>
+      <div class="sub" style="white-space:normal;margin-top:10px">डेटा इसी फ़ोन के ब्राउज़र में रहता है। फ़ोन बदलने से पहले बैकअप ज़रूर लें।</div>
+    </div>
+    <div class="sub" style="text-align:center;margin-top:12px">RRR Litigators · v2.0</div>
+  </div>`;
+}
+function vFirmEdit(){
+  return `${barHtml('फर्म की जानकारी',true)}<div class="page"><div class="card">
+    <div class="f"><label>फर्म का नाम</label><input id="fName" value="${esc(S.firm.name)}"></div>
+    <div class="f"><label>टैगलाइन</label><input id="fTag" value="${esc(S.firm.tagline)}"></div>
+    <div class="f"><label>ऑफिस का पता</label><textarea id="fAddr">${esc(S.firm.address)}</textarea></div>
+    <div class="frow"><div class="f"><label>फ़ोन</label><input id="fPhone" value="${esc(S.firm.phone)}"></div><div class="f"><label>ईमेल</label><input id="fEmail" value="${esc(S.firm.email)}"></div></div>
+    <div class="f"><label>कार्य समय</label><input id="fHours" value="${esc(S.firm.hours)}"></div>
+    <button class="btn block" data-a="firm-save">सेव करें</button>
+  </div></div>`;
+}
+function lockView(){
+  return `<div class="lock"><div class="logo" style="width:80px;height:100px">${LOGO}</div><div class="firm">${esc(S.firm.name)}</div>
+  <input id="pinIn" type="password" inputmode="numeric" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter')unlock()">
+  <button class="btn gold" data-a="unlock">खोलें</button></div>`;
+}
+
+// ================= SHEETS / FORMS =================
+let sheetSave=null;
+function sheet(title,body,onSave,label='सेव करें'){
+  $('#layer').innerHTML=`<div class="scrim" data-a="sheet-close"></div>
+  <div class="sheet"><div class="grab"></div>
+    <div class="sh-head"><h3>${esc(title)}</h3><button class="del" data-a="sheet-close">✕</button></div>
+    ${body}
+    <div class="sh-foot"><button class="btn ghost" data-a="sheet-close">रद्द</button><button class="btn" data-a="sheet-save">${label}</button></div>
+  </div>`;
+  sheetSave=onSave;
+}
+function closeSheet(){$('#layer').innerHTML='';sheetSave=null;}
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};
+
+function caseForm(c){
+  const x=c||{};const edit=!!c;
+  const advOpts=`<option value="">— चुनें —</option>`+S.advocates.map(a=>`<option value="${a.id}" ${a.id===x.advocateId?'selected':''}>${esc(a.name)}</option>`).join('');
+  const stOpts=STATUSES.map(s=>`<option ${s===(x.status||'Active')?'selected':''}>${s}</option>`).join('');
+  sheet(edit?'केस संपादित करें':'नया केस',`
+    <div class="frow"><div class="f"><label>केस नंबर</label><input id="cNo" value="${esc(x.caseNo||'')}"></div><div class="f"><label>स्थिति</label><select id="cSt">${stOpts}</select></div></div>
+    <div class="f"><label>कोर्ट</label><input id="cCourt" list="courts" value="${esc(x.court||'')}"><datalist id="courts">${COURTS.map(k=>`<option value="${k}">`).join('')}</datalist></div>
+    <div class="f"><label>पार्टी (बनाम)</label><input id="cParty" value="${esc(x.party||'')}"></div>
+    <div class="frow"><div class="f"><label>क्लाइंट का नाम</label><input id="cClient" value="${esc(x.client||'')}"></div><div class="f"><label>क्लाइंट फ़ोन</label><input id="cCPhone" type="tel" value="${esc(x.clientPhone||'')}"></div></div>
+    <div class="f"><label>वकील (असाइन)</label><select id="cAdv">${advOpts}</select></div>
+    <div class="frow"><div class="f"><label>पिछली तारीख</label><input type="date" id="cPrev" value="${esc(x.prevDate||'')}"></div><div class="f"><label>अगली तारीख</label><input type="date" id="cNext" value="${esc(x.nextDate||'')}"></div></div>
+    <div class="f"><label>केस का प्रकार</label><select id="cType">${CASE_TYPES.map(t=>`<option ${t===(x.caseType||'')?'selected':''}>${t}</option>`).join('')}</select></div>
+    <div class="f"><label>तय फीस (₹)</label><input id="cFee" type="number" inputmode="decimal" value="${esc(x.fee??'')}"></div>
+    <div class="f"><label>नोट्स</label><textarea id="cNotes">${esc(x.notes||'')}</textarea></div>`,()=>{
+    const d={caseNo:val('cNo'),status:val('cSt'),caseType:val('cType'),court:val('cCourt'),party:val('cParty'),client:val('cClient'),clientPhone:val('cCPhone'),advocateId:val('cAdv')||null,prevDate:val('cPrev'),nextDate:val('cNext'),fee:Number(val('cFee'))||0,notes:val('cNotes')};
+    if(!d.party&&!d.caseNo){toast('केस नंबर या पार्टी का नाम ज़रूरी है');return;}
+    if(edit){Object.assign(c,d);}else{S.cases.push(Object.assign({id:uid(),entries:[]},d));}
+    save();closeSheet();render();toast('सेव हो गया');
+  });
+}
+function entryForm(caseId){
+  const t=todayISO();
+  sheet('लेन-देन जोड़ें',`
+    <div class="f"><label>प्रकार</label><select id="eType" onchange="document.getElementById('eCat').parentElement.style.display=this.value==='expense'?'block':'none'">
+      <option value="received">क्लाइंट से पैसा मिला</option>
+      <option value="advocate">वकील को पैसा दिया</option>
+      <option value="expense">खर्च</option></select></div>
+    <div class="frow"><div class="f"><label>तारीख</label><input type="date" id="eDate" value="${t}"></div><div class="f"><label>रकम (₹)</label><input id="eAmt" type="number" inputmode="decimal" placeholder="0"></div></div>
+    <div class="f" style="display:none"><label>खर्च का प्रकार</label><select id="eCat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+    <div class="f"><label>विवरण (वैकल्पिक)</label><input id="eNote" placeholder="जैसे: पहली किस्त, अग्रिम, आदि"></div>`,()=>{
+    const amt=Number(val('eAmt'));
+    if(!amt||amt<=0){toast('सही रकम डालें');return;}
+    const c=caseById(caseId);if(!c)return;
+    const type=val('eType');
+    c.entries=c.entries||[];
+    c.entries.push({id:uid(),type,date:val('eDate')||t,amount:amt,category:type==='expense'?val('eCat'):'',note:val('eNote')});
+    save();closeSheet();render();toast('जुड़ गया');
+  },'जोड़ें');
+}
+function advForm(a){
+  const x=a||{};const edit=!!a;
+  sheet(edit?'वकील संपादित करें':'नया वकील',`
+    <div class="f"><label>नाम</label><input id="aName" value="${esc(x.name||'')}"></div>
+    <div class="frow"><div class="f"><label>फ़ोन</label><input id="aPhone" type="tel" value="${esc(x.phone||'')}"></div><div class="f"><label>ईमेल</label><input id="aEmail" value="${esc(x.email||'')}"></div></div>`,()=>{
+    const name=val('aName');if(!name){toast('नाम ज़रूरी है');return;}
+    const d={name,phone:val('aPhone'),email:val('aEmail')};
+    if(edit){Object.assign(a,d);}
+    else{S.advocates.push(Object.assign({id:uid(),color:PALETTE[S.advocates.length%PALETTE.length]},d));}
+    save();closeSheet();render();toast('सेव हो गया');
+  });
+}
+function firmSave(){
+  S.firm={name:val('fName')||'RRR Litigators',tagline:val('fTag'),address:val('fAddr'),phone:val('fPhone'),email:val('fEmail'),hours:val('fHours')};
+  save();toast('फर्म की जानकारी सेव हो गई');go('settings');
+}
+
+// ================= ACTIONS =================
+async function callGemini(msg){
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${S.settings.model}:generateContent?key=${S.settings.apiKey}`;
+  const ctx=S.cases.slice(-5).map(c=>`${c.caseNo||c.party} (${c.court||''})`).join('; ');
+  const sys=`You are a legal AI assistant for ${S.firm.name}, an Indian law firm at Patna courts. Respond in the user's language (Hindi/English/Hinglish). Help with legal drafting, case research, legal Q&A. Cite relevant Indian law sections (BNS/BNSS/BSA, or IPC/CrPC/CPC) when applicable.`;
+  const body={contents:[{role:'user',parts:[{text:`${sys}\n\nRecent cases: ${ctx}\n\nUser: ${msg}`}]}],generationConfig:{temperature:0.7,maxOutputTokens:2048}};
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){throw new Error(r.status+': '+(await r.text()).slice(0,160));}
+  const d=await r.json();return d?.candidates?.[0]?.content?.parts?.[0]?.text||'(कोई जवाब नहीं)';
+}
+async function aiSend(override){
+  const inp=$('#aiIn');
+  const typed=typeof override==='string'?override:(inp?inp.value:'');
+  const text=typed.trim();
+  if(!text&&!pendingDoc)return;
+  const msg=text||'इस फ़ाइल का सारांश बताएं।';
+  if(inp)inp.value='';
+  const doc=pendingDoc;
+  S.chats.push({role:'user',content:(doc?'📎 '+doc.name+'\n':'')+msg});save();render();
+  if(!S.settings.apiKey){S.chats.push({role:'assistant',content:'⚠️ पहले सेटिंग में Gemini API key डालें।'});save();render();return;}
+  $('#chat')&&$('#chat').insertAdjacentHTML('beforeend','<div class="msg b" id="thinking">सोच रहा हूँ...</div>');
+  try{const r=doc?await callGeminiDoc(msg,doc):await callGemini(msg);S.chats.push({role:'assistant',content:r});}
+  catch(e){S.chats.push({role:'assistant',content:'❌ त्रुटि: '+e.message+'\n(इंटरनेट जांचें। फ़ाइल बहुत बड़ी हो तो छोटी फ़ाइल चुनें)'});}
+  save();render();
+}
+// ================= DOCUMENTS & FEE CHART =================
+let pendingDoc=null;
+let docCase=null;
+const IDB_NAME='rrr_files';
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open(IDB_NAME,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('files'))r.result.createObjectStore('files',{keyPath:'id'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function idbPut(id,blob,name,type){const db=await idbOpen();return new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').put({id,blob,name,type});t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
+async function idbGet(id){const db=await idbOpen();return new Promise((res,rej)=>{const r=db.transaction('files','readonly').objectStore('files').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);});}
+async function idbDel(id){const db=await idbOpen();return new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').delete(id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
+function findDocMeta(docId){for(const c of S.cases){const d=(c.docs||[]).find(x=>x.id===docId);if(d)return Object.assign({},d,{caseId:c.id});}return null;}
+const fmtSize=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function docListHtml(c){
+  const ds=c.docs||[];
+  if(!ds.length)return '<div class="card empty"><b>📄</b>अभी कोई फ़ाइल नहीं। PDF, फोटो या TXT जोड़ें</div>';
+  return ds.map(d=>`<div class="item" style="cursor:default">
+    <div class="grow"><div class="ttl" style="font-size:14px">📄 ${esc(d.name)}</div><div class="sub">${esc(fmtSize(d.size))} · ${fd((d.addedAt||'').slice(0,10))}</div></div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <button class="btn ghost sm" data-a="doc-open" data-d="${d.id}">खोलें</button>
+      <button class="btn gold sm" data-a="doc-ask" data-d="${d.id}">AI से पूछें</button>
+    </div>
+    <button class="del" data-a="doc-del" data-d="${d.id}" aria-label="हटाएं">✕</button>
+  </div>`).join('');
+}
+function monthChart(){
+  const now=new Date();const months=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),l:MON[d.getMonth()]});}
+  const data=months.map(m=>{let r=0,x=0;S.cases.forEach(c=>(c.entries||[]).forEach(e=>{if((e.date||'').slice(0,7)===m.k){if(e.type==='received')r+=Number(e.amount)||0;else if(e.type==='expense')x+=Number(e.amount)||0;}}));return Object.assign({},m,{r,x});});
+  const max=Math.max(1,...data.map(d=>Math.max(d.r,d.x)));
+  return `<div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:4px"><b style="font-size:14px">मिला बनाम खर्च</b><span class="sub" style="margin:0"><span class="ok">■</span> मिला &nbsp;<span class="bad">■</span> खर्च</span></div>
+    <div class="chart">${data.map(d=>`<div class="col">
+      <div class="bars"><div class="bar bg-ok" style="height:${Math.round(d.r/max*100)}%" title="मिला ${money(d.r)}"></div><div class="bar bg-bad" style="height:${Math.round(d.x/max*100)}%" title="खर्च ${money(d.x)}"></div></div>
+      <div class="ml">${d.l}</div><div class="mv">${d.r?money(d.r):'—'}</div></div>`).join('')}</div>
+  </div>`;
+}
+function aiTools(){
+  const chips=['सारांश बनाएं','मुख्य बिंदु निकालें','कानूनी त्रुटियां जांचें','इस पर ड्राफ्ट बनाएं'];
+  return `<div class="qchips">${chips.map(t=>`<button class="qc" data-a="ai-quick" data-t="${t}">${t}</button>`).join('')}</div>
+  <div class="row" style="margin:8px 0 10px;flex-wrap:wrap">
+    <button class="btn ghost sm" data-a="ai-pick">📎 फ़ाइल चुनें</button>
+    ${pendingDoc?`<span class="chip navy" style="display:inline-flex;align-items:center;gap:6px">📄 ${esc(pendingDoc.name)} <b data-a="ai-nodoc" style="cursor:pointer">✕</b></span>`:'<span class="sub" style="margin:0">कोई फ़ाइल नहीं चुनी</span>'}
+  </div>`;
+}
+function blobToB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(blob);});}
+async function callGeminiDoc(msg,doc){
+  const rec=await idbGet(doc.id);
+  if(!rec)throw new Error('फ़ाइल नहीं मिली');
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${S.settings.model}:generateContent?key=${S.settings.apiKey}`;
+  const instr=`You are a legal assistant for ${S.firm.name}, an Indian law firm at Patna courts. Answer in Hindi/Hinglish unless the document is in English. Use the document as the main source and point to page or section where you can. Mention relevant law (BNS/BNSS/BSA or IPC/CrPC/Evidence Act) when it applies.`;
+  const parts=[{text:instr+'\n\nUser request: '+msg}];
+  const t=doc.type||'';
+  if(t==='application/pdf'||t.startsWith('image/')){
+    parts.push({inline_data:{mime_type:t,data:await blobToB64(rec.blob)}});
+  }else if(/\.docx$/i.test(doc.name)||t.includes('wordprocessingml')){
+    parts.push({text:'Document ('+doc.name+'):\n'+(await docxText(rec.blob)).slice(0,60000)});
+  }else if(t.startsWith('text/')||/\.(txt|md|csv)$/i.test(doc.name)){
+    parts.push({text:'Document ('+doc.name+'):\n'+(await rec.blob.text()).slice(0,60000)});
+  }else{
+    throw new Error('यह फ़ाइल प्रकार AI को नहीं भेजा जा सकता। PDF, फोटो या TXT चुनें');
+  }
+  const body={contents:[{role:'user',parts}],generationConfig:{temperature:0.5,maxOutputTokens:4096}};
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status+': '+(await r.text()).slice(0,160));
+  const d=await r.json();return d?.candidates?.[0]?.content?.parts?.[0]?.text||'(कोई जवाब नहीं)';
+}
+async function docOpen(docId){
+  try{const rec=await idbGet(docId);if(!rec){toast('फ़ाइल नहीं मिली');return;}
+    const url=URL.createObjectURL(rec.blob);const w=window.open(url,'_blank');
+    if(!w){const a=document.createElement('a');a.href=url;a.download=rec.name;document.body.appendChild(a);a.click();a.remove();}
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }catch(e){toast('खोलने में दिक्कत: '+e.message);}
+}
+async function docDel(docId){
+  const m=findDocMeta(docId);if(!m||!confirm('यह फ़ाइल हटाएं?'))return;
+  const c=caseById(m.caseId);
+  try{await idbDel(docId);}catch(e){}
+  c.docs=(c.docs||[]).filter(d=>d.id!==docId);
+  if(pendingDoc&&pendingDoc.id===docId)pendingDoc=null;
+  save();render();toast('फ़ाइल हटा दी');
+}
+function docAsk(docId){
+  const m=findDocMeta(docId);if(!m)return;
+  pendingDoc={id:m.id,name:m.name,type:m.type};
+  go('ai');
+}
+function aiPick(){
+  const all=S.cases.flatMap(c=>(c.docs||[]).map(d=>({d,c})));
+  if(!all.length){toast('पहले किसी केस में फ़ाइल जोड़ें');return;}
+  sheet('फ़ाइल चुनें',all.map(({d,c})=>`<div class="item" data-a="ai-choose" data-d="${d.id}">
+    <div class="grow"><div class="ttl" style="font-size:14px">📄 ${esc(d.name)}</div><div class="sub">${esc(c.caseNo||c.party||'केस')} · ${esc(fmtSize(d.size))}</div></div>
+    <span class="warn" style="font-size:18px">›</span></div>`).join(''),null,'बंद करें');
+}
+// ================= CASES, WORKS, DOCX =================
+let listKind='case';
+const casesOnly=()=>S.cases.filter(c=>c.kind!=='work');
+const CASE_TYPES=['सिविल','क्रिमिनल','पारिवारिक','चेक बाउंस (138 NI)','रिट','अपील / रिवीजन','निष्पादन (Execution)','अन्य'];
+const WORK_TYPES=['ड्राफ्टिंग','परामर्श (Consultation)','कानूनी शोध','नोटरी / सत्यापन','प्रमाणित प्रति','अन्य'];
+function workForm(c){
+  const x=c||{};const edit=!!c;
+  const advOpts=`<option value="">— चुनें —</option>`+S.advocates.map(a=>`<option value="${a.id}" ${a.id===x.advocateId?'selected':''}>${esc(a.name)}</option>`).join('');
+  sheet(edit?'काम संपादित करें':'नया काम',`
+    <div class="f"><label>काम का नाम / विवरण</label><input id="wTitle" value="${esc(x.party||'')}" placeholder="जैसे: चेक बाउंस नोटिस ड्राफ्ट"></div>
+    <div class="frow"><div class="f"><label>काम का प्रकार</label><select id="wType">${WORK_TYPES.map(t=>`<option ${t===(x.caseType||'ड्राफ्टिंग')?'selected':''}>${t}</option>`).join('')}</select></div><div class="f"><label>तारीख</label><input type="date" id="wDate" value="${esc(x.nextDate||todayISO())}"></div></div>
+    <div class="frow"><div class="f"><label>क्लाइंट</label><input id="wClient" value="${esc(x.client||'')}"></div><div class="f"><label>क्लाइंट फ़ोन</label><input id="wPhone" type="tel" value="${esc(x.clientPhone||'')}"></div></div>
+    <div class="frow"><div class="f"><label>वकील</label><select id="wAdv">${advOpts}</select></div><div class="f"><label>तय फीस (₹)</label><input id="wFee" type="number" inputmode="decimal" value="${esc(x.fee??'')}"></div></div>
+    <div class="f"><label>नोट्स</label><textarea id="wNotes">${esc(x.notes||'')}</textarea></div>`,()=>{
+    const title=val('wTitle');if(!title){toast('काम का नाम लिखें');return;}
+    const d={kind:'work',party:title,caseType:val('wType'),nextDate:val('wDate'),client:val('wClient'),clientPhone:val('wPhone'),advocateId:val('wAdv')||null,fee:Number(val('wFee'))||0,notes:val('wNotes'),caseNo:'',court:'',status:''};
+    if(edit){Object.assign(c,d);}else{S.cases.push(Object.assign({id:uid(),entries:[],docs:[]},d));}
+    save();closeSheet();render();toast('सेव हो गया');
+  });
+}
+async function docxText(blob){
+  const zip=await JSZip.loadAsync(blob);
+  const f=zip.file('word/document.xml');
+  if(!f)throw new Error('यह .docx फ़ाइल पढ़ी नहीं जा सकी');
+  const xml=await f.async('string');
+  const dom=new DOMParser().parseFromString(xml,'application/xml');
+  return [...dom.getElementsByTagNameNS('*','p')].map(p=>[...p.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join('')).join('\n');
+}
+function unlock(){
+  const v=val('pinIn');
+  if(v===S.settings.pin){unlocked=true;sessionStorage.setItem('rrr_ok','1');render();}
+  else{toast('गलत PIN');const i=$('#pinIn');if(i)i.value='';}
+}
+function setPin(){
+  sheet('PIN सेट करें',`<div class="f"><label>नया PIN (4–6 अंक)</label><input id="p1" type="password" inputmode="numeric" maxlength="6"></div>
+  <div class="f"><label>PIN दोबारा</label><input id="p2" type="password" inputmode="numeric" maxlength="6"></div>
+  <div class="sub" style="white-space:normal">PIN भूल गए तो डेटा बैकअप से ही वापस आएगा।</div>`,()=>{
+    const a=val('p1'),b=val('p2');
+    if(a.length<4||a.length>6){toast('4–6 अंक डालें');return;}
+    if(a!==b){toast('PIN मेल नहीं खाता');return;}
+    S.settings.pin=a;save();closeSheet();render();toast('PIN सेट हो गया');
+  });
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='rrr-backup-'+todayISO()+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);toast('बैकअप डाउनलोड हो गया');
+}
+
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,id=el.dataset.id;
+  switch(a){
+    case 'tab':tab(el.dataset.v);break;
+    case 'back':back();break;
+    case 'case-new':if(listKind==='work')workForm(null);else caseForm(null);break;
+    case 'case-open':go('caseDetail',id);break;
+    case 'case-edit':{const c=caseById(id);c&&c.kind==='work'?workForm(c):caseForm(c);break;}
+    case 'kind':listKind=el.dataset.k;q='';render();break;
+    case 'case-del':if(confirm('यह केस और इसका सारा हिसाब हटेगा?')){S.cases=S.cases.filter(c=>c.id!==id);save();back();toast('केस हटा दिया');}break;
+    case 'entry-new':entryForm(id);break;
+    case 'entry-del':{const c=caseById(id);if(c&&confirm('यह एंट्री हटाएं?')){c.entries=c.entries.filter(x=>x.id!==el.dataset.e);save();render();toast('हटा दिया');}break;}
+    case 'adv-open':go('advDetail',id);break;
+    case 'adv-new':advForm(null);break;
+    case 'adv-edit':advForm(advById(id));break;
+    case 'adv-del':{const x=advById(id);if(x&&confirm(x.name+' को हटाएं? उनके केस बिना वकील के हो जाएंगे।')){S.cases.forEach(c=>{if(c.advocateId===id)c.advocateId=null;});S.advocates=S.advocates.filter(v=>v.id!==id);save();back();toast('वकील हटा दिया');}break;}
+    case 'firm-edit':go('firmEdit');break;
+    case 'firm-save':firmSave();break;
+    case 'sheet-close':closeSheet();break;
+    case 'sheet-save':sheetSave&&sheetSave();break;
+    case 'ai-send':aiSend();break;
+    case 'ai-clear':if(confirm('चैट साफ़ करें?')){S.chats=[];save();render();}break;
+    case 'ai-save':S.settings.apiKey=val('sKey');S.settings.model=val('sModel')||'gemini-1.5-flash';save();toast('AI सेटिंग सेव हो गई');break;
+    case 'pin-set':setPin();break;
+    case 'pin-remove':if(confirm('PIN हटाएं?')){S.settings.pin='';save();render();toast('PIN हटा दिया');}break;
+    case 'backup-export':exportData();break;
+    case 'backup-import':$('#importFile').click();break;
+    case 'doc-add':docCase=id;$('#docFile').click();break;
+    case 'doc-open':docOpen(el.dataset.d);break;
+    case 'doc-ask':docAsk(el.dataset.d);break;
+    case 'doc-del':docDel(el.dataset.d);break;
+    case 'ai-pick':aiPick();break;
+    case 'ai-choose':pendingDoc=findDocMeta(el.dataset.d);closeSheet();render();break;
+    case 'ai-nodoc':pendingDoc=null;render();break;
+    case 'ai-quick':if(!pendingDoc){toast('पहले फ़ाइल चुनें');break;}aiSend(el.dataset.t);break;
+    case 'fc-add':$('#fcFile').click();break;
+    case 'fc-open':docOpen('feechart');break;
+    case 'fc-del':if(confirm('फीस चार्ट हटाएं?')){try{await idbDel('feechart');}catch(e){}S.feeChart=null;if(pendingDoc&&pendingDoc.id==='feechart')pendingDoc=null;save();render();toast('फीस चार्ट हटा दिया');}break;
+    case 'fc-ask':{
+      if(!S.feeChart){toast('पहले फीस चार्ट जोड़ें');break;}
+      pendingDoc={id:'feechart',name:S.feeChart.name,type:S.feeChart.type};
+      const c=id?caseById(id):null;
+      const ask='इस फीस चार्ट के हिसाब से कितनी फीस बनती है? कौन-सी श्रेणी लागू होती है और क्यों, यह बताएं।';
+      const prompt=c?(c.kind==='work'?`काम "${c.party}" (प्रकार: ${c.caseType||'—'}) के लिए ${ask}`:`केस "${c.caseNo||''}" (प्रकार: ${c.caseType||'—'}, ${c.court||''}, ${c.party||''}) के लिए ${ask}`):'';
+      go('ai');
+      setTimeout(()=>{const i=$('#aiIn');if(i&&prompt)i.value=prompt;},60);
+      break;
+    }
+    case 'unlock':unlock();break;
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aiIn'){e.preventDefault();aiSend();}});
+$('#fcFile').addEventListener('change',async function(){
+  const f=this.files[0];this.value='';
+  if(!f)return;
+  if(f.size>15*1048576){toast('फ़ाइल 15 MB से छोटी होनी चाहिए');return;}
+  try{
+    await idbDel('feechart');
+    await idbPut('feechart',f,f.name,f.type);
+    S.feeChart={name:f.name,type:f.type,size:f.size,addedAt:new Date().toISOString()};
+    save();render();toast('फीस चार्ट सेव हो गया');
+  }catch(e){toast('सेव नहीं हुआ: '+e.message);}
+});
+$('#docFile').addEventListener('change',async function(){
+  const f=this.files[0];this.value='';
+  if(!f||!docCase)return;
+  const c=caseById(docCase);if(!c)return;
+  if(f.size>15*1048576){toast('फ़ाइल 15 MB से छोटी होनी चाहिए');return;}
+  const id=uid();
+  try{
+    await idbPut(id,f,f.name,f.type);
+    c.docs=c.docs||[];
+    c.docs.push({id,name:f.name,type:f.type,size:f.size,addedAt:new Date().toISOString()});
+    save();render();toast('फ़ाइल जुड़ गई');
+  }catch(e){toast('सेव नहीं हुआ: '+e.message);}
+});
+$('#importFile').addEventListener('change',function(){
+  const f=this.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.advocates||!d.cases)throw 0;if(!confirm('इम्पोर्ट करने पर मौजूदा डेटा बदल जाएगा. जारी रखें?'))return;S=Object.assign(DEF(),d);save();render();toast('बैकअप इम्पोर्ट हो गया');}catch(e){toast('गलत बैकअप फ़ाइल');}this.value='';};
+  r.readAsText(f);
+});
+render();
+</script>
+</body>
+</html>
